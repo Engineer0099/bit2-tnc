@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Portal - Assignments</title>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // If no auth token, redirect to login
+        const authToken = localStorage.getItem('authToken');
+        if (!authToken) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-indigo-600 font-bold text-xl">BIT2 TNC Portal</span>
+</div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="dashboard.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-home mr-2"></i> Home
+                        </a>
+                        <a href="library.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-book mr-2"></i> Library
+                        </a>
+                        <a href="assignment.html" class="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-tasks mr-2"></i> Assignment
+                        </a>
+                        <a href="extra.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-plus-circle mr-2"></i> Extra
+                        </a>
+                        <a href="profile.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-user mr-2"></i> Profile
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    <a href="notifications.html" class="bg-white p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <i class="fas fa-bell"></i>
+                    </a>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white shadow rounded-lg p-6">
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">Your Assignments</h1>
+            <div class="text-center py-12">
+                <div class="mx-auto h-40 w-40 bg-indigo-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-smile-beam text-indigo-600 text-6xl"></i>
+                </div>
+                <h2 class="text-xl font-semibold text-gray-700 mb-2">No Assignments Due!</h2>
+                <p class="text-gray-500 mb-6">You're all caught up with your assignments.</p>
+                <p class="text-sm text-gray-400">Enjoy your free time! 🎉</p>
+            </div>
+</div>
+    </main>
+    <script>
+        feather.replace();
+    </script>
+    <script>
+        // Example: You can dynamically show/hide this based on actual assignments
+        // For now, we're just showing the "no assignments" state
+        document.addEventListener('DOMContentLoaded', () => {
+            const assignments = []; // This would come from your API
+            if (assignments.length === 0) {
+                document.querySelector('.overflow-x-auto').style.display = 'none';
+                document.querySelector('.text-center').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

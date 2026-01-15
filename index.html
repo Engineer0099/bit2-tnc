@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Portal - Login</title>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        // If auth token, redirect to dashboard
+        const authToken = localStorage.getItem('authToken');
+        if (authToken) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-md mx-auto">
+        <div class="bg-white rounded-xl shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="bg-indigo-600 py-6 px-8 text-center">
+                <h1 class="text-2xl font-bold text-white">BIT2 TNC Portal</h1>
+                <p class="text-indigo-100 mt-1">Student & Faculty Login</p>
+</div>
+            
+            <!-- Login Form -->
+            <form class="px-8 py-6">
+                <div class="mb-6">
+                    <label for="reg_no" class="block text-gray-700 text-sm font-medium mb-2">Registration Number</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-feather="user" class="text-gray-400"></i>
+                        </div>
+                        <input type="text" id="reg_no" name="reg_no" 
+                            class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
+                            placeholder="e.g. 03.1234.01.01.2024" required>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-feather="lock" class="text-gray-400"></i>
+                        </div>
+                        <input type="password" id="password" name="password" 
+                            class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
+                            placeholder="••••••••" required>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer" onclick="togglePasswordVisibility()">
+                            <i data-feather="eye" class="text-gray-400 hover:text-indigo-500" id="togglePassword"></i>
+                        </div>
+</div>
+                </div>
+                
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center">
+                        <input id="remember" type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                        <label for="remember" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                    </div>
+                    <a href="#" class="text-sm text-indigo-600 hover:text-indigo-500">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
+                    Sign In
+                </button>
+                <!-- Container to show login results-->
+                 <div id="loginResult" class="mt-4 text-center text-sm text-red-600"></div>
+            </form>
+            
+            <!-- Footer -->
+            <div class="bg-gray-50 px-8 py-4 border-t border-gray-200 text-center">
+                <p class="text-gray-600 text-sm">
+                    Don't have an account? 
+                    <a href="#" class="text-indigo-600 font-medium hover:text-indigo-500">Contact admin</a>
+                </p>
+            </div>
+        </div>
+    <div class="mt-6 text-center">
+        <p class="text-gray-500 text-xs">
+            &copy;  2026 BIT2 TNC Portal. All rights reserved.
+        </p>
+    </div>
+</div>
+
+<script>
+        feather.replace();
+        
+        // Toggle password visibility
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('togglePassword');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.setAttribute('data-feather', 'eye-off');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.setAttribute('data-feather', 'eye');
+            }
+            feather.replace();
+        }
+        
+        // Form submission handler
+document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const regNo = document.getElementById('reg_no').value;
+            const password = document.getElementById('password').value;
+            
+            //Fetch login info from api
+            fetch('http://localhost/bit2-tnc/public/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ reg_no: regNo, password: password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.token) {
+                    // Store token in localStorage or cookies
+                    localStorage.setItem('authToken', data.token);
+                    // Redirect to dashboard or another page
+                    window.location.href = '/dashboard.html';
+                } else {
+                    // Show error message
+                    document.getElementById('loginResult').textContent = 'Invalid registration number or password.';
+                }
+            });
+            console.log('Form submitted with:', password, regNo);
+        });
+    </script>
+</body>
+</html>

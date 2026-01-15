@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Portal - Profile</title>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        // If no auth token, redirect to login
+        const authToken = localStorage.getItem('authToken');
+        if (!authToken) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Edit Profile Modal -->
+     <div id="editProfileModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6">
+                <h2 class="text-xl font-bold mb-4">Edit Profile</h2>
+                <form id="editProfileForm" class="space-y-4">
+                    <div>
+                        <label for="firstName" class="block text-sm font-medium text-gray-700">First Name</label>
+                        <input type="text" id="firstName" name="firstName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" required>
+                        <p id="firstNameError" class="text-red-500 text-sm mt-1 hidden">First name is required</p>
+                    </div>
+                    <div>
+                        <label for="middleName" class="block text-sm font-medium text-gray-700">Middle Name</label>
+                        <input type="text" id="middleName" name="middleName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                    </div>
+                    <div>
+                        <label for="lastName" class="block text-sm font-medium text-gray-700">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" required>
+                        <p id="lastNameError" class="text-red-500 text-sm mt-1 hidden">Last name is required</p>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" required>
+                        <p id="emailError" class="text-red-500 text-sm mt-1 hidden">Valid email is required</p>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
+                        <input type="text" id="phone" name="phone" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                        <p id="phoneError" class="text-red-500 text-sm mt-1 hidden">Valid phone number is required</p>
+                    </div>
+                    <div>
+                        <label for="profileImage" class="block text-sm font-medium text-gray-700">Profile Image URL</label>
+                        <input type="text" id="profileImage" name="profileImage" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                    </div>
+                    <div class="flex justify-end space-x-4 mt-6">
+                        <button type="button" onclick="closeEditModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition">Cancel</button>
+                        <button type="button" onclick="saveProfile()" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-indigo-600 font-bold text-xl">BIT2 TNC Portal</span>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="dashboard.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-home mr-2"></i> Home
+                        </a>
+                        <a href="library.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-book mr-2"></i> Library
+                        </a>
+                        <a href="assignment.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-tasks mr-2"></i> Assignment
+                        </a>
+                        <a href="extra.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-plus-circle mr-2"></i> Extra
+                        </a>
+                        <a href="profile.html" class="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            <i class="fas fa-user mr-2"></i> Profile
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    <a href="notifications.html" class="bg-white p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+            <!-- Profile Header -->
+            <div class="bg-blue-600 p-6 text-white">
+                <h1 class="text-2xl font-bold">Student Profile</h1>
+            </div>
+            
+            <!-- Profile Content -->
+            <div class="p-6 md:p-8">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <!-- Profile Picture Section -->
+                    <div class="flex flex-col items-center z-0 isolate">
+                        <div class="relative z-10">
+                            <img src="http://static.photos/education/200x200/42" 
+                                 alt="Profile Picture" 
+                                 class="w-32 h-32 rounded-full border-4 border-blue-400 object-cover">
+                            <button class="absolute bottom-0 right-0 bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600 transition">
+                                <i data-feather="camera"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="mt-6 flex flex-col gap-3 w-full">
+                            <button class="flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition" id="openEditModalBtn">
+                                <i data-feather="edit-2" class="w-4 h-4"></i>
+                                Edit Profile
+                            </button>
+                            <button class="flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition" id="logoutBtn">
+                                <i data-feather="log-out" class="w-4 h-4"></i>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Details Section -->
+                    <div class="flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-gray-500 text-sm font-medium">Full Name</h3>
+                                <p class="text-lg font-semibold" id="fullName">BIT2 Portal</p>
+                            </div>
+                            <div>
+                                <h3 class="text-gray-500 text-sm font-medium">Student ID</h3>
+                                <p class="text-lg font-semibold" id="regNoDisplay">03.000.01.01.2024</p>
+                            </div>
+                            <div>
+                                <h3 class="text-gray-500 text-sm font-medium">Email</h3>
+                                <p class="text-lg font-semibold" id="emailDisplay">bit2@tnc.com</p>
+                            </div>
+                            <div>
+                                <h3 class="text-gray-500 text-sm font-medium">Phone</h3>
+                                <p class="text-lg font-semibold" id="phoneDisplay">+255 (000) 000-000</p>
+                            </div>
+                            <div>
+                                <h3 class="text-gray-500 text-sm font-medium">Course</h3>
+                                <p class="text-lg font-semibold">BIT</p>
+                            </div>
+                            <div>
+                                <h3 class="text-gray-500 text-sm font-medium">Year</h3>
+                                <p class="text-lg font-semibold">Second</p>
+                            </div>
+                            <!-- <div class="md:col-span-2">
+                                <h3 class="text-gray-500 text-sm font-medium">Bio</h3>
+                                <p class="text-lg">Passionate computer science student with interest in AI and machine learning. Currently working on a research project about neural networks.</p>
+                            </div> -->
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <button class="flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition w-full md:w-auto">
+                                <i data-feather="key" class="w-4 h-4"></i>
+                                Change Password
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-4 right-4 hidden">
+    <div class="bg-gray-800 text-white px-4 py-2 rounded-md shadow-lg flex items-center">
+        <span id="toast-message"></span>
+        <button onclick="hideToast()" class="ml-4">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</div>
+
+<style>
+    #toast {
+        transition: all 0.3s ease;
+    }
+    #toast.error {
+        background-color: #ef4444;
+    }
+</style>
+
+<script>
+    const token = localStorage.getItem('authToken');
+    console.log('Auth Token:', token);
+    let UserData;
+
+    function userData() {
+        fetch('http://localhost/bit2-tnc/public/api/profile', {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('User Data:', data);
+            if(data.reg_no){
+                UserData = data;
+                document.getElementById('fullName').textContent = `${UserData.fname} ${UserData.lname}`;
+                document.getElementById('emailDisplay').textContent = UserData.email;
+                document.getElementById('regNoDisplay').textContent = UserData.reg_no;
+                document.getElementById('phoneDisplay').textContent = UserData.phone;
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching user data:', error);
+        });
+    }
+
+    userData();
+    console.log('UserData after fetch call:', UserData);
+
+    function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        
+        toastMessage.textContent = message;
+        toast.className = `fixed bottom-4 right-4 flex items-center bg-gray-800 text-white px-4 py-2 rounded-md shadow-lg ${type === 'error' ? 'error' : ''}`;
+        
+        setTimeout(() => {
+            toast.className = 'fixed bottom-4 right-4 hidden';
+        }, 3000);
+    }
+
+    function hideToast() {
+        document.getElementById('toast').className = 'fixed bottom-4 right-4 hidden';
+    }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            const editModal = document.getElementById('editModal');
+            const passwordModal = document.getElementById('passwordModal');
+            
+            if (event.target === editModal) {
+                closeEditModal();
+            }
+            if (event.target === passwordModal) {
+                closePasswordModal();
+            }
+        });
+</script>
+<script>
+        feather.replace();
+        // Toggle password visibility
+        function togglePasswordVisibility(fieldId) {
+            const input = document.getElementById(fieldId);
+            const icon = input.nextElementSibling.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-feather', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-feather', 'eye');
+            }
+            feather.replace();
+        }
+        function openEditModal() {
+            // Fill form with current data
+            //document.getElementById('regNo').value = profileData.regNo;
+            document.getElementById('firstName').value = UserData.fname;
+            //document.getElementById('middleName').value = profileData.middleName;
+            document.getElementById('lastName').value = UserData.lname;
+            document.getElementById('email').value = UserData.email;
+            document.getElementById('phone').value = UserData.phone;
+            document.getElementById('profileImage').value = UserData.profileImage;
+            
+            document.getElementById('editProfileModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editProfileModal').classList.add('hidden');
+            // Clear errors
+            document.getElementById('firstNameError').classList.add('hidden');
+            document.getElementById('lastNameError').classList.add('hidden');
+            document.getElementById('emailError').classList.add('hidden');
+            document.getElementById('phoneError').classList.add('hidden');
+        }
+        async function saveProfile() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            let isValid = true;
+
+            // Validate first name
+            if (!firstName) {
+                document.getElementById('firstNameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('firstNameError').classList.add('hidden');
+            }
+
+            // Validate last name
+            if (!lastName) {
+                document.getElementById('lastNameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('lastNameError').classList.add('hidden');
+            }
+
+            // Validate email
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('emailError').textContent = email ? 'Please enter a valid email' : 'Email is required';
+                document.getElementById('emailError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('emailError').classList.add('hidden');
+            }
+
+            // Validate phone (basic validation)
+            if (phone && !/^\+?[\d\s-]{6,}$/.test(phone)) {
+                document.getElementById('phoneError').textContent = 'Please enter a valid phone number';
+                document.getElementById('phoneError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('phoneError').classList.add('hidden');
+            }
+
+            if (isValid) {
+                // Update profile data
+                fetch('http://localhost/bit2-tnc/public/api/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        fname: firstName,
+                        lname: lastName,
+                        email: email,
+                        phone: phone,
+                        profile_image_link: document.getElementById('profileImage').value
+                    })
+                }).then(response => response.json())
+                .then(async data => {
+                    console.log('Profile update response:', data);
+                    if (data) {
+                        console.log('Receiverd data after profile update:', data);
+                        //Reload the Page After Update
+                        location.reload();
+                        // Update local display
+                        // document.getElementById('phone').textContent = UserData.phone;
+                        // document.getElementById('fullName').textContent = `${UserData.fname} ${UserData.lname}`;
+                        // document.getElementById('emailDisplay').textContent = UserData.email;
+                        // document.getElementById('regNoDisplay').textContent = UserData.reg_no;
+                        // document.getElementById('phoneDisplay').textContent = UserData.phone;
+
+                        closeEditModal();
+                        showToast('Profile updated successfully!');
+                    } else {
+                        showToast('Failed to update profile', 'error');
+                    }
+                })
+                // profileData.firstName = firstName;
+                // profileData.middleName = document.getElementById('middleName').value;
+                // profileData.lastName = lastName;
+                // profileData.email = email;
+                // profileData.phone = phone;
+                // profileData.profileImage = document.getElementById('profileImage').value;
+
+                // Update display
+                // document.getElementById('regNoDisplay').textContent = profileData.regNo;
+                // document.getElementById('firstNameDisplay').textContent = profileData.firstName;
+                // document.getElementById('middleNameDisplay').textContent = profileData.middleName;
+                // document.getElementById('lastNameDisplay').textContent = profileData.lastName;
+                // document.getElementById('emailDisplay').textContent = profileData.email;
+                // document.getElementById('phoneDisplay').textContent = profileData.phone;
+
+                // Update profile image if provided
+                // if (profileData.profileImage) {
+                //     const profileImg = document.querySelector('.bg-white.flex.items-center.justify-center.shadow-md');
+                //     if (profileImg) {
+                //         profileImg.innerHTML = `<img src="${profileData.profileImage}" alt="Profile" class="h-full w-full rounded-full object-cover">`;
+                //     }
+                // }
+                try {
+                    // Simulate API call with timeout
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    
+                    // Here you would typically make an actual API call to save the profile
+                    //console.log('Profile update:', profileData);
+                    
+                    closeEditModal();
+                    showToast('Profile updated successfully!');
+                } catch (error) {
+                    console.error('Error updating profile:', error);
+                    showToast('Failed to update profile', 'error');
+                }
+}
+        }
+        // Initialize profile display
+        document.addEventListener('DOMContentLoaded', () => {
+            // console.log('UserData on DOMContentLoaded:', UserData);
+            // if (UserData){
+            //     document.getElementById('regNo').textContent = UserData.reg_no;
+            //     document.getElementById('fullName').textContent = `${UserData.fname} ${UserData.lname}`;
+            //     document.getElementById('email').textContent = UserData.email;
+            //     document.getElementById('phone').textContent = UserData.phone;
+            // }
+
+            // Set profile image if available
+            // if (profileData.profileImage) {
+            //     const profileImg = document.querySelector('.bg-white.flex.items-center.justify-center.shadow-md');
+            //     if (profileImg) {
+            //         profileImg.innerHTML = `<img src="${profileData.profileImage}" alt="Profile" class="h-full w-full rounded-full object-cover">`;
+            //     }
+            // }
+        });
+
+        function openPasswordModal() {
+            document.getElementById('passwordModal').classList.remove('hidden');
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.add('hidden');
+            // Clear errors and inputs
+            document.getElementById('currentPasswordError').classList.add('hidden');
+            document.getElementById('newPasswordError').classList.add('hidden');
+            document.getElementById('confirmPasswordError').classList.add('hidden');
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+        async function changePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            let isValid = true;
+
+            // Validate current password
+            if (!currentPassword) {
+                document.getElementById('currentPasswordError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('currentPasswordError').classList.add('hidden');
+            }
+
+            // Validate new password
+            if (!newPassword || newPassword.length < 8) {
+                document.getElementById('newPasswordError').textContent = newPassword ? 'Password must be at least 8 characters' : 'New password is required';
+                document.getElementById('newPasswordError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newPasswordError').classList.add('hidden');
+            }
+
+            // Validate confirm password
+            if (newPassword !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = confirmPassword ? 'Passwords don\'t match' : 'Please confirm your new password';
+                document.getElementById('confirmPasswordError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('confirmPasswordError').classList.add('hidden');
+            }
+
+            if (isValid) {
+                try {
+                    // Simulate API call with timeout
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    
+                    // Here you would typically make an actual API call to change password
+                    console.log('Password change request:', { currentPassword, newPassword });
+                    
+                    showToast('Password changed successfully!');
+                    closePasswordModal();
+                } catch (error) {
+                    console.error('Error changing password:', error);
+                    showToast('Failed to change password', 'error');
+                }
+            }
+        }
+        function logout() {
+            localStorage.removeItem('authToken');
+            window.location.href = 'index.html';
+        }
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            logout();
+        });
+        
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            const editModal = document.getElementById('editModal');
+            const passwordModal = document.getElementById('passwordModal');
+            
+            if (event.target === editModal) {
+                closeEditModal();
+            }
+            if (event.target === passwordModal) {
+                closePasswordModal();
+            }
+        });
+
+        document.getElementById("openEditModalBtn").addEventListener("click", () => {
+            openEditModal();
+        });
+        // Initialize profile display when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial profile data
+            // document.getElementById('regNoDisplay').textContent = profileData.regNo;
+            // document.getElementById('firstNameDisplay').textContent = profileData.firstName;
+            // document.getElementById('middleNameDisplay').textContent = profileData.middleName;
+            // document.getElementById('lastNameDisplay').textContent = profileData.lastName;
+            // document.getElementById('emailDisplay').textContent = profileData.email;
+            // document.getElementById('phoneDisplay').textContent = profileData.phone;
+            // document.getElementById('departmentDisplay').textContent = profileData.department;
+            // document.getElementById('branchDisplay').textContent = profileData.branch;
+            // document.getElementById('coursesDisplay').textContent = `${profileData.coursesCompleted} of ${profileData.totalCourses}`;
+            // document.getElementById('levelDisplay').textContent = profileData.level;
+            // document.getElementById('evaluationDisplay').textContent = profileData.nextEvaluation;
+
+            // Set profile image if available
+            // if (profileData.profileImage) {
+            //     const profileImg = document.querySelector('.bg-white.flex.items-center.justify-center.shadow-md');
+            //     if (profileImg) {
+            //         profileImg.innerHTML = `<img src="${profileData.profileImage}" alt="Profile" class="h-full w-full rounded-full object-cover">`;
+            //     }
+            // }
+
+            // Initialize feather icons for password toggles
+            feather.replace();
+        });
+</script>
+</body>
+</html>
