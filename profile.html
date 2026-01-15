@@ -202,7 +202,7 @@
     let UserData;
 
     function userData() {
-        fetch('http://localhost/bit2-tnc/public/api/profile', {
+        fetch('https://bit2-tnc.free.nf/bit2-tnc/public/api/profile', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -337,7 +337,7 @@
 
             if (isValid) {
                 // Update profile data
-                fetch('http://localhost/bit2-tnc/public/api/profile', {
+                fetch('https://bit2-tnc.free.nf/bit2-tnc/public/api/profile', {
                     method: 'PUT',
                     headers: {
                         'Authorization': `Bearer ${token}`,
